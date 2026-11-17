@@ -1,0 +1,9 @@
+services:
+  passbolt:
+    image: 
+passbolt/passbolt
+:
+5.18.0-1-ce
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
