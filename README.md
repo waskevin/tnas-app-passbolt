@@ -22,10 +22,10 @@ Passbolt 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name passbolt --restart unless-stopped -e TZ=Asia/Shanghai passbolt/passbolt:5.18.0-1-ce
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+官方 CE Compose 使用 MariaDB 10.11、80/443 Web 端口、GPG/JWT 密钥卷和数据库卷。本 TOS 包映射宿主机 10066/10466，并将数据库、GPG、JWT 持久化到本地目录；公开 URL 和数据库密码仅通过环境变量注入。
 
 ## 配置与数据
 
