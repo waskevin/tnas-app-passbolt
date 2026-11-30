@@ -45,7 +45,6 @@ docker compose up -d
 - 上游：https://www.passbolt.com/
 - 镜像：https://hub.docker.com/r/passbolt/passbolt
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
