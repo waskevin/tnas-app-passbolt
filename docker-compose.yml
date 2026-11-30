@@ -4,3 +4,28 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      APP_FULL_BASE_URL: ${APP_FULL_BASE_URL:-http://localhost:10066}
+      DATASOURCES_DEFAULT_HOST: db
+      DATASOURCES_DEFAULT_USERNAME: passbolt
+      DATASOURCES_DEFAULT_PASSWORD: ${DB_PASSWORD:-change-this-password}
+      DATASOURCES_DEFAULT_DATABASE: passbolt
+    depends_on:
+      db:
+        condition: service_started
+    volumes:
+      - ./gpg:/etc/passbolt/gpg
+      - ./jwt:/etc/passbolt/jwt
+    command: ["/usr/bin/wait-for.sh", "-t", "0", "db:3306", "--", "/docker-entrypoint.sh"]
+    ports:
+      - "10066:80"
+      - "10466:443"
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "true"
+      MYSQL_DATABASE: passbolt
+      MYSQL_USER: passbolt
+      MYSQL_PASSWORD: ${DB_PASSWORD:-change-this-password}
+    volumes:
+      - ./database:/var/lib/mysql
